@@ -4,6 +4,9 @@ Personal web app that shows your current Spotify track as a spinning vinyl recor
 
 > https://vinyl.bhavyadang.in
 
+<img width="3808" height="2078" alt="image" src="https://github.com/user-attachments/assets/3b2682ee-ec30-4bcb-bc8b-a2062a531673" />
+
+
 ## Features
 
 - Spotify sign-in with Authorization Code + PKCE (no backend)

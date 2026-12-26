@@ -1,6 +1,6 @@
 # Vinyl
 
-Personal web app that shows your current Spotify track as a spinning vinyl record on a turntable.
+a web app that shows your current Spotify track as a spinning vinyl record on a turntable
 
 > https://vinyl.bhavyadang.in
 

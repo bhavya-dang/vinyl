@@ -1,7 +1,5 @@
 const CLIENT_ID = import.meta.env.VITE_SPOTIFY_CLIENT_ID as string | undefined
-const REDIRECT_URI =
-  (import.meta.env.VITE_REDIRECT_URI as string | undefined) ||
-  `${window.location.origin}/callback`
+const REDIRECT_URI = `${window.location.origin}/callback`
 
 const AUTH_ENDPOINT = 'https://accounts.spotify.com/authorize'
 const TOKEN_ENDPOINT = 'https://accounts.spotify.com/api/token'
@@ -72,7 +70,6 @@ async function sha256(value: string) {
 
 export function getAuthConfigError(): string | null {
   if (!CLIENT_ID) return 'Missing VITE_SPOTIFY_CLIENT_ID. Add it to your .env file.'
-  if (!REDIRECT_URI) return 'Missing VITE_REDIRECT_URI.'
   return null
 }
 
@@ -106,6 +103,7 @@ export function signOut() {
   currentSession = null
   refreshPromise = null
   clearStoredSession()
+  sessionStorage.removeItem(PENDING_KEY)
 }
 
 type TokenResponse = {
@@ -149,6 +147,14 @@ async function exchangeToken(body: URLSearchParams): Promise<AuthSession> {
   return session
 }
 
+function safeReturnTo(value: string | null | undefined) {
+  if (!value) return '/'
+  if (!value.startsWith('/')) return '/'
+  if (value.startsWith('//')) return '/'
+  if (value.includes('\\')) return '/'
+  return value
+}
+
 export async function handleCallback(url: URL): Promise<{ ok: boolean; error?: string; returnTo: string }> {
   const code = url.searchParams.get('code')
   const state = url.searchParams.get('state')
@@ -162,7 +168,7 @@ export async function handleCallback(url: URL): Promise<{ ok: boolean; error?: s
   } catch {
     pending = null
   }
-  const returnTo = pending?.returnTo || '/'
+  const returnTo = safeReturnTo(pending?.returnTo)
 
   if (error) return { ok: false, error, returnTo }
   if (!code) return { ok: false, error: 'Missing authorization code.', returnTo }

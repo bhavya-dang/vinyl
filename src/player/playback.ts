@@ -84,7 +84,25 @@ function mapTrack(data: CurrentlyPlayingResponse): PlaybackSnapshot {
   }
 
   const images = item.album?.images ?? []
-  const art = images[1]?.url || images[0]?.url || null
+  const rawArt = images[1]?.url || images[0]?.url || null
+  let art: string | null = null
+  if (rawArt) {
+    try {
+      const parsed = new URL(rawArt)
+      if (parsed.protocol === 'https:') art = parsed.toString()
+    } catch {
+      art = null
+    }
+  }
+  const rawUrl = item.external_urls?.spotify || 'https://open.spotify.com'
+  let safeUrl = 'https://open.spotify.com'
+  try {
+    const parsed = new URL(rawUrl)
+    if (parsed.protocol === 'https:') safeUrl = parsed.toString()
+  } catch {
+    // keep fallback
+  }
+
   const track: TrackView = {
     id: item.id || `${item.name}-${item.duration_ms}`,
     name: item.name || 'Unknown track',
@@ -94,7 +112,7 @@ function mapTrack(data: CurrentlyPlayingResponse): PlaybackSnapshot {
     durationMs: item.duration_ms ?? 0,
     progressMs: data.progress_ms ?? 0,
     isPlaying: data.is_playing,
-    url: item.external_urls?.spotify || 'https://open.spotify.com',
+    url: safeUrl,
   }
 
   return {

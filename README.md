@@ -1,6 +1,10 @@
 # Vinyl
 
-a web app that shows your current Spotify track as a spinning vinyl record on a turntable
+a personal web app that shows your current Spotify track as a spinning vinyl record on a turntable
+
+> Note:
+I love vinyl records and usually control my spotify from my iPad. So, I made this small app that displays my current playing songs as a turntable which I can control.
+I am currently using the free tier of the developer account so only I and 4 others can use this.
 
 > https://vinyl.bhavyadang.in
 
